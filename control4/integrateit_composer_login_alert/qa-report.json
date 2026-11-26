@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "slug": "integrateit_composer_login_alert",
+  "generated_at": "2026-11-26T23:59:38.699Z",
+  "status": "pass",
+  "failed_stage": null,
+  "build_inputs_sha256": "096e451990d9f4163e5f7ed8f255b5357e9f2f7837a3974df4c93ac0c949ac2e",
+  "artifact_sha256": "05e76467dfe83ae61bbda336a3e598b9efe1f4f9407a499f4c4ac1be0fe7e5dc",
+  "artifact_size_bytes": 60001,
+  "build_version_manifest_sha256": "5290029c3075fb64a1271e6a9f5596b5c626780ec9d59c8b26c1716af8bbbf21",
+  "version_manifest_sha256": "edad6117168aa964eb60bd0bbe23c64abe93a2727d6f0dd92bc3b915e7ffc3a2",
+  "version": "0.1.0",
+  "xml_version": 1,
+  "environment": "Control4 API simulator + deterministic package validators",
+  "hardware_status": "simulation-verified",
+  "channel_verification": {
+    "status": "pending",
+    "checked_at": null,
+    "note": "Live channel verification runs after publication."
+  },
+  "stages": [
+    {
+      "name": "build",
+      "status": "pass",
+      "duration_ms": 139
+    },
+    {
+      "name": "idstability",
+      "status": "pass",
+      "duration_ms": 43
+    },
+    {
+      "name": "static",
+      "status": "pass",
+      "duration_ms": 126,
+      "checks": 22,
+      "warnings": 0
+    },
+    {
+      "name": "runtime",
+      "status": "pass",
+      "duration_ms": 104,
+      "checks": 213,
+      "violations": 0
+    },
+    {
+      "name": "golden",
+      "status": "pass",
+      "duration_ms": 38,
+      "files": 2
+    }
+  ]
+}

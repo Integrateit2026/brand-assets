@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "generated_at": "2026-11-01T14:12:44.164Z",
+  "generated_at": "2026-11-26T23:59:40.077Z",
   "drivers": [
     {
       "slug": "integrateit_appliance_status",
@@ -1786,6 +1786,151 @@
       "license": "IntegrateIT licensing · Lenient release-candidate mode",
       "provenance": "Original IntegrateIT implementation",
       "published_at": "2026-10-30T05:49:57.485Z"
+    },
+    {
+      "slug": "integrateit_composer_login_alert",
+      "name": "IntegrateIT Composer Login Alert",
+      "summary": "Watches the controller's Director log for Composer sign-ins and raises Control4 events, variables and an optional webhook the moment someone connects to the project, with a trusted-account list that records logins without alerting. MAC-locked IntegrateIT licensing.",
+      "category": "others",
+      "device_type": "Composer Login Alert",
+      "release_status": "release-candidate",
+      "hardware_status": "simulation-verified",
+      "featured": false,
+      "features": [
+        "Detects Composer Pro / Composer HE / Composer Express sign-ins by watching the controller's own Director log - local and remote connections alike",
+        "Composer Login and Composer Login Alert events: bind the alert event to the Push Notification or Email agent for an instant phone or inbox alert",
+        "Trusted Accounts list: your own technicians are logged and counted but never trigger the alert",
+        "Last login user, source address, time and a running login count as Control4 variables for programming and Navigator",
+        "Optional webhook: every login POSTs as JSON to your own endpoint (Slack, Teams, Zapier, the Ops Portal)",
+        "Persistent login history that survives controller reboots, printable from the Actions tab",
+        "Capture Log Sample action prints the controller's real Composer log lines so the match rule can be confirmed on the bench",
+        "MAC-locked IntegrateIT licensing with lenient or strict enforcement"
+      ],
+      "compatibility": [
+        {
+          "label": "Control4 OS",
+          "value": "3.3.0 or newer (alias-restricted file access)"
+        },
+        {
+          "label": "Bindings",
+          "value": "None - headless utility driver, no Navigator tile"
+        },
+        {
+          "label": "Output",
+          "value": "Events + variables for programming, optional JSON webhook"
+        },
+        {
+          "label": "Poll interval",
+          "value": "5-120 seconds"
+        },
+        {
+          "label": "Login history",
+          "value": "5-200 entries, persisted on the controller"
+        },
+        {
+          "label": "Self-update staging",
+          "value": "Control4 OS 3.3.1 or newer"
+        }
+      ],
+      "requirements": [
+        "Control4 OS 3.3.0 or newer",
+        "For phone or email alerts, the Control4 Push Notification or Email agent with a When >> Then on the Composer Login Alert event",
+        "For production, an IntegrateIT license key bound to this controller"
+      ],
+      "limitations": [
+        "Release Candidate: simulator verified. Control4 does not publish an API for Composer sessions, so detection reads the Director log through the documented LOGGING file alias. The exact wording Director writes for a Composer sign-in has not yet been captured on a physical controller - run Capture Log Sample on the first install and adjust Login Match Pattern if needed.",
+        "If a future Control4 OS changes its log wording, detection stops matching until the Login Match Pattern is updated. Status reports how long it has been since the log last produced a match so a silent break is visible.",
+        "The user name comes from whatever Director writes in the log line. If the line carries no account name, the alert reports the source address only.",
+        "This driver notifies, it does not block. It cannot refuse or disconnect a Composer session.",
+        "Webhook delivery is fire-and-forget: a failed POST is reported in Webhook Delivery and the login stays in the local history, but it is not queued or retried.",
+        "Logins that happen while the driver is not running (controller rebooting, driver being updated) are not reported."
+      ],
+      "screenshots": [
+        {
+          "file": "catalog/documentation.png",
+          "title": "Packaged Documentation tab",
+          "caption": "The exact self-contained commissioning guide included inside the C4Z package.",
+          "alt": "IntegrateIT Composer Login Alert commissioning guide included inside the C4Z package.",
+          "url": "https://raw.githubusercontent.com/Integrateit2026/brand-assets/main/control4/integrateit_composer_login_alert/catalog/documentation.png"
+        }
+      ],
+      "qa": {
+        "schema": 1,
+        "slug": "integrateit_composer_login_alert",
+        "generated_at": "2026-11-26T23:59:38.699Z",
+        "status": "pass",
+        "failed_stage": null,
+        "build_inputs_sha256": "096e451990d9f4163e5f7ed8f255b5357e9f2f7837a3974df4c93ac0c949ac2e",
+        "artifact_sha256": "05e76467dfe83ae61bbda336a3e598b9efe1f4f9407a499f4c4ac1be0fe7e5dc",
+        "artifact_size_bytes": 60001,
+        "build_version_manifest_sha256": "5290029c3075fb64a1271e6a9f5596b5c626780ec9d59c8b26c1716af8bbbf21",
+        "version_manifest_sha256": "edad6117168aa964eb60bd0bbe23c64abe93a2727d6f0dd92bc3b915e7ffc3a2",
+        "version": "0.1.0",
+        "xml_version": 1,
+        "environment": "Control4 API simulator + deterministic package validators",
+        "hardware_status": "simulation-verified",
+        "channel_verification": {
+          "status": "pending",
+          "checked_at": null,
+          "note": "Live channel verification runs after publication."
+        },
+        "stages": [
+          {
+            "name": "build",
+            "status": "pass",
+            "duration_ms": 139
+          },
+          {
+            "name": "idstability",
+            "status": "pass",
+            "duration_ms": 43
+          },
+          {
+            "name": "static",
+            "status": "pass",
+            "duration_ms": 126,
+            "checks": 22,
+            "warnings": 0
+          },
+          {
+            "name": "runtime",
+            "status": "pass",
+            "duration_ms": 104,
+            "checks": 213,
+            "violations": 0
+          },
+          {
+            "name": "golden",
+            "status": "pass",
+            "duration_ms": 38,
+            "files": 2
+          }
+        ]
+      },
+      "stats": {
+        "proxies": 0,
+        "connections": 0,
+        "properties": 12,
+        "commands": 0,
+        "actions": 5,
+        "events": 5
+      },
+      "version": "0.1.0",
+      "xml_version": 1,
+      "min_os": "3.3.0",
+      "size_bytes": 60001,
+      "sha256": "05e76467dfe83ae61bbda336a3e598b9efe1f4f9407a499f4c4ac1be0fe7e5dc",
+      "download_url": "https://raw.githubusercontent.com/Integrateit2026/brand-assets/main/control4/integrateit_composer_login_alert/integrateit_composer_login_alert.c4z",
+      "manifest_url": "https://raw.githubusercontent.com/Integrateit2026/brand-assets/main/control4/integrateit_composer_login_alert/version.json",
+      "changelog_url": "https://raw.githubusercontent.com/Integrateit2026/brand-assets/main/control4/integrateit_composer_login_alert/CHANGELOG.md",
+      "doc_url": "https://raw.githubusercontent.com/Integrateit2026/brand-assets/main/control4/integrateit_composer_login_alert/documentation.html",
+      "releases_url": "https://raw.githubusercontent.com/Integrateit2026/brand-assets/main/control4/integrateit_composer_login_alert/releases.json",
+      "qa_url": "https://raw.githubusercontent.com/Integrateit2026/brand-assets/main/control4/integrateit_composer_login_alert/qa-report.json",
+      "update_mode": "manual-or-staged-in-place",
+      "update_min_os": "3.3.1",
+      "license": "IntegrateIT licensing · Lenient release-candidate mode",
+      "provenance": "Original IntegrateIT implementation",
+      "published_at": "2026-11-26T23:59:40.050Z"
     },
     {
       "slug": "integrateit_doorbell",
@@ -7208,20 +7353,18 @@
     {
       "slug": "integrateit_security_button",
       "name": "IntegrateIT Security Button",
-      "summary": "One branded Navigator experience button that shows whether the security system is armed, in every room. Blue shield = disarmed, red shield = armed - two icon states, one honest bit, and the tile never claims a state the panel did not confirm. Run it standalone as a toggle, or set Panel Mode to Follows Panel and slave it to a real security panel: a press only asks, and Set Armed / Set Disarmed / Set Alarm / Set Not Ready keep every room's shield in sync from one line of programming per panel event. Not-ready and alarm ride the icon description, the Panel Condition property and the IS_ALARM / IS_NOT_READY variables. Reboot persistence, press debounce, and a loop guard keep it safe to program against. MAC-locked IntegrateIT licensing.",
+      "summary": "One branded Navigator experience button that arms and disarms the security system. Blue shield = disarmed, red shield = armed; the icon flips on every toggle. Press it to toggle instantly, or run it in Request Only mode where programming confirms against the real panel state. Reboot persistence, press debounce, and a loop guard keep it safe to program against. MAC-locked IntegrateIT licensing.",
       "category": "others",
       "device_type": "Security Button",
       "release_status": "release-candidate",
       "hardware_status": "bench-tested",
       "featured": false,
       "features": [
-        "The same shield in every room: blue glossy IntegrateIT shield = Disarmed, red = Armed. One glance answers \"is it on?\" without opening the Security screen",
-        "Panel-slave mode (Panel Mode = Follows Panel): the tile mirrors a real security panel instead of toggling itself - a press only REQUESTS, the Toggle command is refused, and the shield moves only on the panel's own Set Armed / Set Disarmed",
-        "Set Alarm / Set Not Ready / Set Ready let the panel push its condition with one line of programming per event, keeping every room's tile in sync",
-        "Honest about its own limits: the tile carries TWO icon states, so armed vs not-armed is the colour and alarm / not-ready ride the icon description (which List Navigator renders in place of the icon, and screen readers announce), the Panel Condition property, and the IS_ALARM / IS_NOT_READY variables",
+        "One Navigator experience button that arms and disarms the security system: blue glossy IntegrateIT shield = Disarmed, red = Armed",
+        "The shield flips the instant the state changes - from a press or from programming (uibutton icon states)",
         "Three press behaviors: Toggle Armed / Disarmed, Request Only (the shield follows the panel's own confirmation rather than the press, subject to the refusal conditions in the guide's Safety boundary), and Disabled (status-only mirror)",
-        "Pressed / Arm Requested / Disarm Requested / Armed / Disarmed / Alarm / Not Ready / Ready events, plus SECURITY_STATE, IS_ARMED, PANEL_CONDITION, IS_ALARM and IS_NOT_READY variables for one-line programming conditions",
-        "Silent reboot restore - a Director restart can never arm or disarm anything, and a stale ALARM is never restored",
+        "Pressed / Arm Requested / Disarm Requested / Armed / Disarmed events, plus SECURITY_STATE and IS_ARMED variables for one-line programming conditions",
+        "Silent reboot restore - a Director restart can never arm or disarm anything",
         "SELECT+DO_CLICK press debounce and a three-layer loop guard keep self-referential programming safe",
         "Premium shield art: a platinum band with shine sweeping all the way around, a glossy IntegrateIT-blue (or alarm-red) face, a padlock that opens and closes with the state, and the IntegrateIT wordmark - rendered at 70-1024 px",
         "MAC-locked IntegrateIT licensing with lenient or strict enforcement"
@@ -7233,7 +7376,7 @@
         },
         {
           "label": "Navigator",
-          "value": "One primary UI button, TWO icon states (Idle/Selected) confirmed flipping on hardware 2026-08-26. Armed vs not-armed is the colour; richer detail rides the icon description and variables"
+          "value": "One primary UI button; Idle/Selected icon states confirmed flipping on hardware"
         },
         {
           "label": "Output",
@@ -7251,12 +7394,10 @@
         "For production, an IntegrateIT license key bound to this controller"
       ],
       "limitations": [
-        "THE TILE SHOWS TWO STATES, NOT FOUR. Red = armed, blue = not armed (disarmed, not-ready, arming, unknown, or alarming while disarmed). Control4's own sample drivers declare many more custom icon states on a uibutton, so more colours are very likely possible - but the only hardware trial we have of a custom-state build on Daniel's controller did not flip, and that trial was confounded by an xmlVersion bump and a Navigator refresh. Until someone re-runs it deliberately, this driver ships the configuration that is PROVEN on his hardware and carries the rest in words.",
-        "Alarm never turns the shield red. A panic or medical alarm fires on a disarmed system, so red-for-alarm would claim the house is armed when it is not. Alarm reaches you through the icon description, Panel Condition, IS_ALARM, and the Alarm event.",
-        "Bench-tested 2026-08-26 on a live controller: the tile renders in Navigator, a press arms and disarms, and the shield follows the state (blue <-> red). Panel-slave mode is simulation-tested only and has not been run against a real panel yet. Not field-validated over time, and the panel-side programming that arms real hardware is per-site dealer work.",
+        "Bench-tested 2026-08-26 on a live controller: the tile renders in Navigator, a press arms and disarms, and the shield follows the state (blue <-> red). Not yet field-validated over time, and the panel-side programming that arms real hardware is per-site dealer work.",
         "The button publishes a state - it drives no panel by itself. Arming and disarming real hardware is programming the dealer writes.",
-        "In Toggle mode the shield shows what was toggled, not what a real panel actually did; installs with a real panel should use Follows Panel (or Request Only) plus panel-feedback confirmation.",
-        "Reboot restore depends on Director persistence. A driver that is removed and re-added starts at the Default State, and the panel condition always starts at Not Reported."
+        "In Toggle mode the shield shows what was toggled, not what a real panel actually did; installs with a real panel should use Request Only plus panel-feedback confirmation.",
+        "Reboot restore depends on Director persistence. A driver that is removed and re-added starts at the Default State."
       ],
       "screenshots": [
         {
@@ -7325,10 +7466,10 @@
       "stats": {
         "proxies": 1,
         "connections": 0,
-        "properties": 11,
-        "commands": 8,
-        "actions": 9,
-        "events": 9
+        "properties": 9,
+        "commands": 5,
+        "actions": 6,
+        "events": 6
       },
       "version": "0.1.8",
       "xml_version": 9,
