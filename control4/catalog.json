@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "generated_at": "2026-11-26T23:59:40.077Z",
+  "generated_at": "2026-11-27T00:11:29.440Z",
   "drivers": [
     {
       "slug": "integrateit_appliance_status",
@@ -1797,13 +1797,14 @@
       "hardware_status": "simulation-verified",
       "featured": false,
       "features": [
-        "Detects Composer Pro / Composer HE / Composer Express sign-ins by watching the controller's own Director log - local and remote connections alike",
+        "Detects Composer sign-ins by tailing the controller's own Director log through Control4's documented LOGGING file alias - no extra hardware, no cloud service",
         "Composer Login and Composer Login Alert events: bind the alert event to the Push Notification or Email agent for an instant phone or inbox alert",
-        "Trusted Accounts list: your own technicians are logged and counted but never trigger the alert",
-        "Last login user, source address, time and a running login count as Control4 variables for programming and Navigator",
-        "Optional webhook: every login POSTs as JSON to your own endpoint (Slack, Teams, Zapier, the Ops Portal)",
-        "Persistent login history that survives controller reboots, printable from the Actions tab",
-        "Capture Log Sample action prints the controller's real Composer log lines so the match rule can be confirmed on the bench",
+        "Trusted Accounts list: your own technicians' account names or office IP addresses are logged and counted but never trigger the alert",
+        "Session-aware: one alert per Composer session, however many log lines it writes; a logout line closes the session so a reconnect alerts again",
+        "Last login account, source address, time and a running login count as Control4 variables for programming and notification text",
+        "Optional webhook: every login and logout POSTs as JSON to your own endpoint (Slack, Teams, Zapier, the Ops Portal)",
+        "Persistent login history that survives controller reboots and driver updates, printable from the Actions tab",
+        "Capture Log Sample lists every controller log file with its Composer line count and labels each Composer line LOGIN / LOGOUT / no match, so the rule is confirmed on the first install",
         "MAC-locked IntegrateIT licensing with lenient or strict enforcement"
       ],
       "compatibility": [
@@ -1838,12 +1839,15 @@
         "For production, an IntegrateIT license key bound to this controller"
       ],
       "limitations": [
-        "Release Candidate: simulator verified. Control4 does not publish an API for Composer sessions, so detection reads the Director log through the documented LOGGING file alias. The exact wording Director writes for a Composer sign-in has not yet been captured on a physical controller - run Capture Log Sample on the first install and adjust Login Match Pattern if needed.",
-        "If a future Control4 OS changes its log wording, detection stops matching until the Login Match Pattern is updated. Status reports how long it has been since the log last produced a match so a silent break is visible.",
-        "The user name comes from whatever Director writes in the log line. If the line carries no account name, the alert reports the source address only.",
+        "Release Candidate: simulator verified (24 scenario cases). Control4 publishes no API for Composer sessions, so detection reads the Director log through the documented LOGGING file alias. The exact wording Director writes for a Composer sign-in has not yet been captured on a physical controller - run Capture Log Sample on the first install and set Log File or Login Match Pattern if needed.",
+        "If a future Control4 OS changes its log wording or file name, detection stops matching until Log File or Login Match Pattern is updated. Last Log Match shows when the log last produced a match, so a silent break is visible.",
+        "Director may log Composer connections only at certain log levels. If Capture Log Sample shows no Composer lines after a sign-in, the controller is not writing them and this driver cannot detect logins on that system.",
+        "The account name comes from whatever Director writes in the log line. If the line carries no account name, the alert reports the source address only (\"unknown account\").",
+        "Sessions are tracked per account and source address with a sliding Repeat Suppression window. A reconnect inside that window with no logout line in between is treated as the same session.",
+        "Each poll reads at most 1 MB of new log. If Director writes more than that between two polls, the older part of the burst is skipped.",
         "This driver notifies, it does not block. It cannot refuse or disconnect a Composer session.",
         "Webhook delivery is fire-and-forget: a failed POST is reported in Webhook Delivery and the login stays in the local history, but it is not queued or retried.",
-        "Logins that happen while the driver is not running (controller rebooting, driver being updated) are not reported."
+        "Logins that happen while the driver is not running (controller rebooting, driver being updated) or while Monitoring is Off are not reported."
       ],
       "screenshots": [
         {
@@ -1857,16 +1861,16 @@
       "qa": {
         "schema": 1,
         "slug": "integrateit_composer_login_alert",
-        "generated_at": "2026-11-26T23:59:38.699Z",
+        "generated_at": "2026-11-27T00:11:29.044Z",
         "status": "pass",
         "failed_stage": null,
-        "build_inputs_sha256": "096e451990d9f4163e5f7ed8f255b5357e9f2f7837a3974df4c93ac0c949ac2e",
-        "artifact_sha256": "05e76467dfe83ae61bbda336a3e598b9efe1f4f9407a499f4c4ac1be0fe7e5dc",
-        "artifact_size_bytes": 60001,
-        "build_version_manifest_sha256": "5290029c3075fb64a1271e6a9f5596b5c626780ec9d59c8b26c1716af8bbbf21",
-        "version_manifest_sha256": "edad6117168aa964eb60bd0bbe23c64abe93a2727d6f0dd92bc3b915e7ffc3a2",
-        "version": "0.1.0",
-        "xml_version": 1,
+        "build_inputs_sha256": "61f400ed174756251bb44f9d5a6a2ba70b77f5b91a75529cf8769e592cb65fdd",
+        "artifact_sha256": "70638b4542806457deadbc6c6187bdc9fb739bb85a1062a054256728191f9eb0",
+        "artifact_size_bytes": 61803,
+        "build_version_manifest_sha256": "a3adf86de3212343f6cf6d1b24d75a440b76c650fc8c6d77031d956fa4cbc860",
+        "version_manifest_sha256": "cb186931ccff1bcbefccf5eac3e56abede8645afd0aab0129c0ce70856e9449a",
+        "version": "0.1.1",
+        "xml_version": 2,
         "environment": "Control4 API simulator + deterministic package validators",
         "hardware_status": "simulation-verified",
         "channel_verification": {
@@ -1878,31 +1882,31 @@
           {
             "name": "build",
             "status": "pass",
-            "duration_ms": 139
+            "duration_ms": 160
           },
           {
             "name": "idstability",
             "status": "pass",
-            "duration_ms": 43
+            "duration_ms": 64
           },
           {
             "name": "static",
             "status": "pass",
-            "duration_ms": 126,
+            "duration_ms": 133,
             "checks": 22,
             "warnings": 0
           },
           {
             "name": "runtime",
             "status": "pass",
-            "duration_ms": 104,
-            "checks": 213,
+            "duration_ms": 119,
+            "checks": 244,
             "violations": 0
           },
           {
             "name": "golden",
             "status": "pass",
-            "duration_ms": 38,
+            "duration_ms": 35,
             "files": 2
           }
         ]
@@ -1915,11 +1919,11 @@
         "actions": 5,
         "events": 5
       },
-      "version": "0.1.0",
-      "xml_version": 1,
+      "version": "0.1.1",
+      "xml_version": 2,
       "min_os": "3.3.0",
-      "size_bytes": 60001,
-      "sha256": "05e76467dfe83ae61bbda336a3e598b9efe1f4f9407a499f4c4ac1be0fe7e5dc",
+      "size_bytes": 61803,
+      "sha256": "70638b4542806457deadbc6c6187bdc9fb739bb85a1062a054256728191f9eb0",
       "download_url": "https://raw.githubusercontent.com/Integrateit2026/brand-assets/main/control4/integrateit_composer_login_alert/integrateit_composer_login_alert.c4z",
       "manifest_url": "https://raw.githubusercontent.com/Integrateit2026/brand-assets/main/control4/integrateit_composer_login_alert/version.json",
       "changelog_url": "https://raw.githubusercontent.com/Integrateit2026/brand-assets/main/control4/integrateit_composer_login_alert/CHANGELOG.md",
@@ -1930,7 +1934,7 @@
       "update_min_os": "3.3.1",
       "license": "IntegrateIT licensing · Lenient release-candidate mode",
       "provenance": "Original IntegrateIT implementation",
-      "published_at": "2026-11-26T23:59:40.050Z"
+      "published_at": "2026-11-27T00:11:29.410Z"
     },
     {
       "slug": "integrateit_doorbell",

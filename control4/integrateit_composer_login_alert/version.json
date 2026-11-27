@@ -1,13 +1,13 @@
 {
   "name": "IntegrateIT Composer Login Alert",
-  "version": "0.1.0",
-  "xml_version": 1,
+  "version": "0.1.1",
+  "xml_version": 2,
   "url": "https://raw.githubusercontent.com/Integrateit2026/brand-assets/main/control4/integrateit_composer_login_alert/integrateit_composer_login_alert.c4z",
   "notes": "Watches the controller's Director log for Composer sign-ins and raises Control4 events, variables and an optional webhook the moment someone connects to the project, with a trusted-account list that records logins without alerting. MAC-locked IntegrateIT licensing.",
-  "sha256": "05e76467dfe83ae61bbda336a3e598b9efe1f4f9407a499f4c4ac1be0fe7e5dc",
-  "size_bytes": 60001,
+  "sha256": "70638b4542806457deadbc6c6187bdc9fb739bb85a1062a054256728191f9eb0",
+  "size_bytes": 61803,
   "min_os": "3.3.0",
-  "published_at": "2026-11-26T23:59:40.050Z",
+  "published_at": "2026-11-27T00:11:29.410Z",
   "changelog_url": "https://raw.githubusercontent.com/Integrateit2026/brand-assets/main/control4/integrateit_composer_login_alert/CHANGELOG.md",
   "releases_url": "https://raw.githubusercontent.com/Integrateit2026/brand-assets/main/control4/integrateit_composer_login_alert/releases.json",
   "qa_url": "https://raw.githubusercontent.com/Integrateit2026/brand-assets/main/control4/integrateit_composer_login_alert/qa-report.json"

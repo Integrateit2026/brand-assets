@@ -1,6 +1,16 @@
 {
-  "latest": "0.1.0",
+  "latest": "0.1.1",
   "history": [
+    {
+      "version": "0.1.1",
+      "xml_version": 2,
+      "sha256": "70638b4542806457deadbc6c6187bdc9fb739bb85a1062a054256728191f9eb0",
+      "size_bytes": 61803,
+      "published_at": "2026-11-27T00:11:29.410Z",
+      "notes": "Session-aware alerts: one alert per Composer session (sliding window), and a logout line closes the session so an immediate reconnect alerts again. · Reads every byte of a log burst up to 1 MB per poll in 64 KB chunks (was a single 64 KB read), and detects log rotation by content as well as by size. · Trusted Accounts also accepts source IP addresses. Clear Login History now resets the login count. · Capture Log Sample lists every controller log file with its Composer line count, so the right Log File can be chosen on the first install. · Alerts are license-gated at the moment they fire, so an unlicensed Strict controller never builds a backlog to replay later; the file directory is handed back to SANDBOX after every read.",
+      "qa_status": "pass",
+      "hardware_status": "simulation-verified"
+    },
     {
       "version": "0.1.0",
       "xml_version": 1,
